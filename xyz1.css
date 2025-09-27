@@ -1,0 +1,365 @@
+body {
+  margin: 0;
+  background-color: rgb(185, 216, 245);
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Shapes */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.rectangle {
+  position: absolute;
+}
+
+.circle1 {
+    position: absolute;
+    border-radius: 30;
+}
+
+/* Sun */
+.sun {
+  width: 100px;
+  height: 100px;
+  top: 40px;
+  left: 100px;
+  background: orange;
+  box-shadow: 10px 0px 80px 10px orange;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  z-index: 2;
+  animation: moveCloudWithFloat 40s linear infinite;
+}
+
+.cloud.large {
+  width: 100px;
+  height: 60px;
+  box-shadow:
+    30px 10px 0 0 #ffffff,
+    60px 0px 0 0 #ffffff,
+    90px 10px 0 0 #ffffff,
+    40px -10px 0 0 #ffffff,
+    70px -5px 0 0 #ffffff;
+}
+
+.cloud.medium {
+  width: 80px;
+  height: 50px;
+  box-shadow:
+    25px 10px 0 0 #ffffff,
+    50px 0px 0 0 #ffffff,
+    75px 10px 0 0 #ffffff,
+    35px -10px 0 0 #ffffff,
+    55px -5px 0 0 #ffffff;
+}
+
+.cloud.small {
+  width: 60px;
+  height: 40px;
+  box-shadow:
+    20px 8px 0 0 #ffffff,
+    40px 0px 0 0 #ffffff,
+    60px 8px 0 0 #ffffff,
+    30px -8px 0 0 #ffffff,
+    50px -4px 0 0 #ffffff;
+}
+
+@keyframes moveCloud {
+  0% {
+    transform: translateX(-250px);
+  }
+  100% {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes moveCloudWithFloat {
+  0% {
+    transform: translateX(-250px) translateY(0);
+  }
+  25% {
+    transform: translateX(25vw) translateY(-5px);
+  }
+  50% {
+    transform: translateX(50vw) translateY(0px);
+  }
+  75% {
+    transform: translateX(75vw) translateY(-5px);
+  }
+  100% {
+    transform: translateX(120vw) translateY(0);
+  }
+}
+
+/* Bird */
+.bird {
+  position: absolute;
+  width: 80px;
+  height: 90px;
+  background: url('IMG_20250615_170339[1].png') no-repeat center/contain;
+  transform: rotate(0deg);
+  animation: flyBird 12s linear infinite;
+}
+
+@keyframes flyBird {
+  0% { transform: translateX(-50px) translateY(0) rotate(0deg); }
+  100% { transform: translateX(110vw) translateY(-30px) rotate(0deg); }
+}
+
+
+/* Trees */
+.leaf {
+  width: 70px;
+  height: 70px;
+  background: green;
+  position: absolute;
+}
+
+.trunk {
+  width: 20px;
+  height: 100px;
+  background: brown;
+  position: absolute;
+}
+
+/* Mountain */
+.mountain {
+  width: 0;
+  height: 0;
+  border-left: 230px solid transparent;
+  border-right: 230px solid transparent;
+  border-bottom: 300px solid #8B7D7B;
+  position: absolute;
+  bottom: 235px;
+  z-index: 0;
+}
+
+.mountain.second {
+  border-bottom-color: #A9A9A9;
+  border-left-width: 190px;
+  border-right-width: 190px;
+  border-bottom-width: 240px;
+}
+
+.snowcap {
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 30px solid #ffffff;
+  position: absolute;
+  opacity: 0.6;
+  top: 0;
+  left: -25px;
+}
+
+/* Road */
+.road {
+  position: absolute;
+  bottom: 100px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: rgb(65, 63, 63);
+}
+
+.zebra {
+  width: 40px;
+  height: 20px;
+  background: white;
+  position: absolute;
+  bottom: 110px;
+}
+
+/* Car */
+.car {
+  position: absolute;
+  bottom: 140px;
+  left: -200px;
+  animation: moveCar 15s linear infinite;
+}
+
+.car-body {
+  width: 150px;
+  height: 50px;
+  border-radius: 10px;
+  background: rgb(244, 119, 140);
+  position: relative;
+}
+
+.car-top {
+  width: 70px;
+  height: 65px;
+  border-radius: 20px;
+  background: rgb(244, 119, 140);
+  position: absolute;
+  bottom: 20px;
+  left: 40px;
+}
+
+.car-window {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #93989a;
+  border-radius: 2px;
+  top: -24px;
+  left: 50px;
+  box-shadow: 25px 0 #93989a;
+}
+
+.exhaust {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #bebbbb;
+  border-radius: 50%;
+  bottom: -5px;
+  left: -15px;
+  animation: exhaustPuff 1s infinite ease-in-out;
+  z-index: 3;
+}
+
+@keyframes exhaustPuff {
+  0% { transform: translateX(0) scale(0.5); opacity: 0.8; }
+  100% { transform: translateX(-60px) scale(2); opacity: 0; }
+}
+
+/* Wheels */
+.wheel {
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #555 40%, #333 60%);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -15px;
+  border: 2px solid #222;
+  box-shadow: inset 0 0 5px #000;
+  animation: rotateWheel 0.5s linear infinite;
+}
+
+.wheel::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.wheel::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.wheel.left {
+  left: 10px;
+}
+
+.wheel.right {
+  right: 10px;
+}
+
+/* Floodlight */
+.floodlight {
+  width: 10px;
+  height: 15px;
+  background: rgb(255, 255, 113);
+  border-radius: 5px;
+  position: absolute;
+  bottom: 30px;
+  right: -10px;
+  box-shadow: 10px 0 30px 10px rgb(255, 255, 113);
+}
+
+@keyframes moveCar {
+  0% {
+    transform: translateX(-200px);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes rotateWheel {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel {
+  animation: rotateWheel 0.5s linear infinite;
+}
+
+@keyframes dayToNight {
+  0%, 45% {
+    background-color: rgb(185, 216, 245); /* day sky */
+  }
+  50%, 100% {
+    background-color: rgb(20, 24, 82); /* night sky */
+  }
+}
+
+body {
+  animation: dayToNight 5s linear infinite alternate;
+}
+
+/* Sun and Moon changing */
+.sun {
+  animation: sunToMoon 5s linear infinite alternate;
+}
+
+@keyframes sunToMoon {
+  0%, 45% {
+    background: orange;
+    box-shadow: 0 0 60px 20px orange;
+  }
+  50%, 100% {
+    background: #f0f0f0;
+    box-shadow: 0 0 30px 10px #f0f0f0;
+  }
+}
+
+/* Stars at night */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: starTwinkle 20s linear infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0%, 45% {
+    opacity: 0;
+  }
+  50%, 100% {
+    opacity: 1;
+  }
+}
+
+
+
+
